@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>Mutuelle</title>
+  <title>Mutuelle - Contrat retrait&eacute;</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -30,11 +30,6 @@
     .page-header h1 em{font-style:italic;color:var(--gold);}
     .page-header p{font-size:0.95rem;color:rgba(255,255,255,0.6);line-height:1.8;max-width:540px;}
 
-    /* Client logo, right of the title (above it on phones) */
-    .client-hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:center;}
-    .client-logo-card{justify-self:end;display:flex;align-items:center;justify-content:center;height:var(--logo-h,140px);padding:1rem;background:var(--hero-bg,#ffffff);border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,0.25);}
-    .client-hero-img{display:block;height:100%;width:auto;max-width:300px;object-fit:contain;}
-
     /* Form */
     .form-section{padding:5rem 0 7rem;}
     .form-layout{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;}
@@ -52,6 +47,7 @@
     .form-section-label.first{margin-top:0;}
     .field{margin-bottom:1.25rem;}
     .field label{display:block;font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;}
+    .field label .req{color:var(--error);margin-left:0.2em;}
     .field label .opt{text-transform:none;letter-spacing:0;font-weight:400;}
     .field input,.field textarea{width:100%;background:var(--cream);border:1px solid rgba(0,0,0,0.1);border-radius:2px;padding:0.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--navy);outline:none;transition:border-color var(--transition),background var(--transition);}
     .field input:focus,.field textarea:focus{border-color:var(--gold);background:var(--white);}
@@ -79,6 +75,9 @@
     .btn-next:disabled{opacity:0.6;cursor:wait;transform:none;}
     .form-legal{font-size:0.7rem;color:var(--muted);line-height:1.6;margin-top:1rem;}
     .form-legal a{text-decoration:underline;}
+    .form-note{font-size:0.82rem;color:var(--navy-mid);margin-top:2rem;padding:0.9rem 1rem;background:var(--cream);border-radius:2px;}
+    .form-note a{color:var(--gold);font-weight:500;text-decoration:underline;}
+    .form-note + .btn-next{margin-top:1rem;}
 
     /* Success */
     .success-page{text-align:center;padding:2rem 0;}
@@ -94,9 +93,6 @@
 
     /* Mobile */
     @media(max-width:768px){
-      .client-hero-grid{grid-template-columns:minmax(0,1fr);gap:2rem;}
-      .client-logo-card{order:-1;justify-self:start;height:calc(var(--logo-h,140px) * 0.7);max-width:100%;}
-      .client-hero-img{max-width:100%;}
       .field-row,.field-row.cp{grid-template-columns:1fr;gap:0;}
       .form-card{padding:1.5rem;}
       .form-intro{padding-left:1rem;}
@@ -113,13 +109,10 @@
 
   <header class="page-header">
     <div class="container">
-      <div class="client-hero-grid">
-        <div class="page-header-inner">
-          <p class="page-header-label">Mutuelle</p>
-          <h1>Un accompagnement d&eacute;di&eacute;<br /><em id="clientName">Groupe LGR</em></h1>
-          <p id="clientIntro">Remplissez le formulaire ci-dessous pour permettre la tarification aupr&egrave;s de plusieurs partenaires. Un conseiller vous transmettra une restitution claire.</p>
-        </div>
-        <div class="client-logo-card" id="clientHeroBox"><img class="client-hero-img" id="clientHeroImg" src="hero.png" alt="" /></div>
+      <div class="page-header-inner">
+        <p class="page-header-label">Mutuelle</p>
+        <h1>Un accompagnement d&eacute;di&eacute;<br /><em>Pour un contrat retrait&eacute; optimis&eacute;</em></h1>
+        <p>Remplissez le formulaire ci-dessous pour permettre la tarification aupr&egrave;s de plusieurs partenaires. Un conseiller vous transmettra une restitution claire.</p>
       </div>
     </div>
   </header>
@@ -133,7 +126,7 @@
           <div class="step-page active" id="step-form">
 
             <div class="form-intro">
-              <p>Dans le cadre de votre d&eacute;part &agrave; la retraite, le <span class="js-client">Groupe LGR</span> vous propose un accompagnement personnalis&eacute; afin de vous aider &agrave; mettre en place une compl&eacute;mentaire sant&eacute; adapt&eacute;e &agrave; votre nouvelle situation.</p>
+              <p>Dans le cadre de votre d&eacute;part &agrave; la retraite, votre entreprise vous propose un accompagnement personnalis&eacute; afin de vous aider &agrave; mettre en place une compl&eacute;mentaire sant&eacute; adapt&eacute;e &agrave; votre nouvelle situation.</p>
               <p>Gr&acirc;ce &agrave; ce formulaire, nous recueillons les informations n&eacute;cessaires pour r&eacute;aliser une &eacute;tude comparative aupr&egrave;s de plusieurs de nos partenaires. Notre objectif est de vous pr&eacute;senter les solutions les plus adapt&eacute;es &agrave; vos besoins, tout en vous aidant &agrave; optimiser votre budget sant&eacute;.</p>
               <p>Cet accompagnement sur mesure vous permet d&apos;&ecirc;tre guid&eacute; dans vos d&eacute;marches et de prendre une d&eacute;cision &eacute;clair&eacute;e en toute s&eacute;r&eacute;nit&eacute; pour votre future protection sant&eacute;.</p>
               <p>Nous vous remercions de compl&eacute;ter ce formulaire avec la plus grande pr&eacute;cision afin de nous permettre de vous proposer les meilleures solutions.</p>
@@ -142,12 +135,12 @@
             <p class="form-section-label first">Votre contrat</p>
 
             <div class="field">
-              <label for="date_mise_en_place">Date de mise en place du contrat</label>
+              <label for="date_mise_en_place">Date de mise en place du contrat<span class="req">*</span></label>
               <input type="date" id="date_mise_en_place" name="date_mise_en_place" required />
             </div>
 
             <div class="field" data-radio="statut">
-              <label>Votre statut</label>
+              <label>Votre statut<span class="req">*</span></label>
               <div class="radio-group">
                 <div class="radio-btn" onclick="selectRadio(this)">Je suis salari&eacute; cadre</div>
                 <div class="radio-btn" onclick="selectRadio(this)">Je suis salari&eacute; non cadre</div>
@@ -158,22 +151,27 @@
 
             <div class="field-row">
               <div class="field">
-                <label for="nom">Nom</label>
+                <label for="nom">Nom<span class="req">*</span></label>
                 <input type="text" id="nom" name="nom" placeholder="Dupont" autocomplete="family-name" required />
               </div>
               <div class="field">
-                <label for="prenom">Pr&eacute;nom</label>
+                <label for="prenom">Pr&eacute;nom<span class="req">*</span></label>
                 <input type="text" id="prenom" name="prenom" placeholder="Jean" autocomplete="given-name" required />
               </div>
             </div>
 
             <div class="field">
-              <label for="date_naissance">Date de naissance</label>
+              <label for="entreprise">Nom de l&apos;entreprise</label>
+              <input type="text" id="entreprise" name="entreprise" placeholder="Ex : Soci&eacute;t&eacute; Dupont" autocomplete="organization" />
+            </div>
+
+            <div class="field">
+              <label for="date_naissance">Date de naissance<span class="req">*</span></label>
               <input type="date" id="date_naissance" name="date_naissance" autocomplete="bday" required />
             </div>
 
             <div class="field" data-radio="conjoint">
-              <label>Un conjoint est-il &agrave; couvrir ?</label>
+              <label>Un conjoint est-il &agrave; couvrir ?<span class="req">*</span></label>
               <div class="radio-group">
                 <div class="radio-btn selected" onclick="selectRadio(this); toggleConjoint(false)">Non</div>
                 <div class="radio-btn" onclick="selectRadio(this); toggleConjoint(true)">Oui</div>
@@ -181,7 +179,7 @@
             </div>
             <div class="cond-block" id="conjoint-block">
               <div class="field" style="margin-bottom:0;">
-                <label for="date_naissance_conjoint">Date de naissance du conjoint</label>
+                <label for="date_naissance_conjoint">Date de naissance du conjoint<span class="req">*</span></label>
                 <input type="date" id="date_naissance_conjoint" name="date_naissance_conjoint" />
               </div>
             </div>
@@ -189,29 +187,29 @@
             <p class="form-section-label">Vos coordonn&eacute;es</p>
 
             <div class="field">
-              <label for="adresse">Adresse postale</label>
+              <label for="adresse">Adresse postale<span class="req">*</span></label>
               <input type="text" id="adresse" name="adresse" placeholder="12 rue de la Paix" autocomplete="street-address" required />
             </div>
 
             <div class="field-row cp">
               <div class="field">
-                <label for="code_postal">Code postal</label>
+                <label for="code_postal">Code postal<span class="req">*</span></label>
                 <input type="text" id="code_postal" name="code_postal" placeholder="75001" inputmode="numeric" maxlength="5" autocomplete="postal-code" required />
               </div>
               <div class="field">
-                <label for="ville">Ville</label>
+                <label for="ville">Ville<span class="req">*</span></label>
                 <input type="text" id="ville" name="ville" placeholder="Paris" autocomplete="address-level2" required />
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="email">Email</label>
+                <label for="email">Email<span class="req">*</span></label>
                 <input type="email" id="email" name="email" placeholder="jean@exemple.fr" autocomplete="email" required />
               </div>
               <div class="field">
-                <label for="telephone">T&eacute;l&eacute;phone</label>
-                <input type="tel" id="telephone" name="telephone" placeholder="06 12 34 56 78" autocomplete="tel" required />
+                <label for="telephone">T&eacute;l&eacute;phone <span class="opt">(optionnel)</span></label>
+                <input type="tel" id="telephone" name="telephone" placeholder="06 12 34 56 78" autocomplete="tel" />
               </div>
             </div>
 
@@ -224,8 +222,10 @@
 
             <div class="form-error" id="form-error-msg"></div>
 
+            <p class="form-note">En cas de probl&egrave;me, vous pouvez &eacute;galement nous &eacute;crire par mail : <a href="mailto:info@bazant.fr">info@bazant.fr</a></p>
+
             <button class="btn-next" id="submit-btn" onclick="submitForm()">Envoyer ma demande &rarr;</button>
-            <p class="form-legal">Vos donn&eacute;es sont confidentielles, utilis&eacute;es uniquement pour l&apos;&eacute;tude de votre compl&eacute;mentaire sant&eacute; et ne seront jamais revendues. Voir la <a href="../politique-confidentialite.html">politique de confidentialit&eacute;</a>.</p>
+            <p class="form-legal">Les informations recueillies sont destin&eacute;es exclusivement au traitement de votre demande, ne sont ni vendues ni transmises &agrave; des tiers. En soumettant ce formulaire, vous acceptez d&apos;&ecirc;tre recontact&eacute;(e) &agrave; cette fin. Voir la <a href="../politique-confidentialite.html">politique de confidentialit&eacute;</a>.</p>
           </div>
 
           <!-- === SUCCESS === -->
@@ -252,43 +252,9 @@
   </footer>
 
   <script>
-    // ==================== CONFIG CLIENT (seule partie a modifier) ====================
-    const CLIENT = {
-      name: 'Groupe LGR',           // affiche dans le hero, dans l'intro ET envoye avec la demande
-      heroImage: 'hero.png',        // image placee dans CE dossier, avec le logo du client
-      heroAlt: 'Logo Groupe LGR',
-      logoHeight: 140,              // hauteur fixe du cadre logo en px (70 % sur mobile) : le logo garde la meme taille
-      heroBg: 'auto',               // fond du cadre logo : 'auto' = couleur du coin de l'image (blanc si transparent), ou ex : '#ffffff'
-      intro: ''                     // texte sous le titre (laisser vide = texte par defaut)
-    };
-    // ================================================================================
     // >>> Collez ici votre vrai ID Formspree (le meme que dans index.html) <<<
     const FORMSPREE_URL = 'https://formspree.io/f/VOTRE_ID_ICI';
 
-    // Hero setup
-    (function () {
-      document.title = 'Mutuelle - ' + CLIENT.name;
-      document.getElementById('clientName').textContent = CLIENT.name;
-      document.querySelectorAll('.js-client').forEach(el => { el.textContent = CLIENT.name; });
-      if (CLIENT.intro) document.getElementById('clientIntro').textContent = CLIENT.intro;
-      const img = document.getElementById('clientHeroImg');
-      img.alt = CLIENT.heroAlt || CLIENT.name;
-      const box = document.getElementById('clientHeroBox');
-      box.style.setProperty('--logo-h', (CLIENT.logoHeight || 140) + 'px');
-      if (CLIENT.heroBg && CLIENT.heroBg !== 'auto') box.style.setProperty('--hero-bg', CLIENT.heroBg);
-      img.onload = function () {
-        if (CLIENT.heroBg !== 'auto') return;
-        try {
-          const c = document.createElement('canvas'); c.width = c.height = 1;
-          const x = c.getContext('2d');
-          x.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
-          const d = x.getImageData(0, 0, 1, 1).data;
-          box.style.setProperty('--hero-bg', d[3] > 0 ? 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')' : '#ffffff');
-        } catch (e) { /* ouvert hors serveur : on garde le fond par defaut */ }
-      };
-      img.onerror = function () { box.style.display = 'none'; };
-      img.src = CLIENT.heroImage;
-    })();
 
     // Radio (single select)
     function selectRadio(el) {
@@ -351,12 +317,12 @@
       btn.disabled = true;
 
       const data = new FormData();
-      data.append('client', CLIENT.name);
-      data.append('_subject', 'Mutuelle retraite - ' + CLIENT.name);
+      const entreprise = document.getElementById('entreprise').value.trim();
+      data.append('_subject', 'Mutuelle retraite' + (entreprise ? ' - ' + entreprise : ''));
       data.append('_replyto', document.getElementById('email').value);
       data.append('date_mise_en_place', document.getElementById('date_mise_en_place').value);
       data.append('statut', radioValue('statut'));
-      ['nom', 'prenom', 'date_naissance'].forEach(id => data.append(id, document.getElementById(id).value.trim()));
+      ['nom', 'prenom', 'entreprise', 'date_naissance'].forEach(id => data.append(id, document.getElementById(id).value.trim()));
       data.append('conjoint_a_couvrir', radioValue('conjoint'));
       if (hasConjoint) data.append('date_naissance_conjoint', document.getElementById('date_naissance_conjoint').value);
       ['adresse', 'code_postal', 'ville', 'email', 'telephone', 'besoins'].forEach(id => data.append(id, document.getElementById(id).value.trim()));
