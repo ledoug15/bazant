@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Mutuelle - Contrat TNS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:#0d1b2a; --navy-mid:#16263a; --gold:#c8a96e; --gold-light:#e0c898;
+      --cream:#f7f4ef; --white:#ffffff; --muted:#7a8592; --error:#c0392b;
+      --border:rgba(200,169,110,0.2); --transition:0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;font-size:16px;}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+    .container{max-width:1100px;margin:0 auto;padding:0 2rem;}
+
+    /* Hero */
+    .page-header{background:linear-gradient(160deg,var(--navy) 0%,#0a2540 100%);padding:4rem 0 4.5rem;position:relative;overflow:hidden;}
+    .page-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 30% 50%,rgba(200,169,110,0.06) 0%,transparent 70%);}
+    .page-header-inner{position:relative;z-index:2;}
+    .page-header-label{font-size:0.7rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;}
+    .page-header-label::after{content:'';flex:0 0 40px;height:1px;background:var(--gold);}
+    .page-header h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:1rem;}
+    .page-header h1 em{font-style:italic;color:var(--gold);}
+    .page-header p{font-size:0.95rem;color:rgba(255,255,255,0.6);line-height:1.8;max-width:540px;}
+
+    /* Form */
+    .form-section{padding:5rem 0 7rem;}
+    .form-layout{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;}
+    .form-card{background:var(--white);border-radius:4px;padding:2.5rem;box-shadow:0 4px 40px rgba(0,0,0,0.06);}
+    .step-page{display:none;} .step-page.active{display:block;}
+
+    /* Fields */
+    .form-section-label{font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin:1.75rem 0 1.25rem;padding-top:1.75rem;border-top:1px solid rgba(0,0,0,0.07);}
+    .form-section-label.first{margin-top:0;}
+    .field{margin-bottom:1.25rem;}
+    .field label{display:block;font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;}
+    .field label .req{color:var(--error);margin-left:0.2em;}
+    .field label .opt{text-transform:none;letter-spacing:0;font-weight:400;}
+    .field input,.field textarea{width:100%;background:var(--cream);border:1px solid rgba(0,0,0,0.1);border-radius:2px;padding:0.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--navy);outline:none;transition:border-color var(--transition),background var(--transition);}
+    .field input:focus,.field textarea:focus{border-color:var(--gold);background:var(--white);}
+    .field textarea{resize:vertical;min-height:120px;}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .field-row.cp{grid-template-columns:160px 1fr;}
+    .field-hint{font-size:0.7rem;color:var(--muted);margin-top:0.35rem;font-style:italic;}
+    .field.invalid input,.field.invalid .radio-btn{border-color:var(--error);}
+    .field.invalid label{color:var(--error);}
+
+    /* Radio */
+    .radio-group{display:flex;gap:8px;flex-wrap:wrap;}
+    .radio-btn{flex:1;min-width:70px;padding:0.65rem 0.75rem;border:1px solid rgba(0,0,0,0.1);border-radius:2px;text-align:center;font-size:0.82rem;color:var(--muted);cursor:pointer;background:var(--cream);transition:all var(--transition);user-select:none;}
+    .radio-btn:hover{border-color:var(--gold);color:var(--navy);}
+    .radio-btn.selected{border-color:var(--gold);color:var(--navy);background:var(--white);font-weight:500;}
+
+    .radio-group.stack{flex-direction:column;}
+    .radio-group.stack .radio-btn{text-align:left;min-width:0;line-height:1.45;padding:0.75rem 1rem;}
+    .field select{width:100%;background:var(--cream);border:1px solid rgba(0,0,0,0.1);border-radius:2px;padding:0.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--navy);outline:none;}
+    .field select:focus{border-color:var(--gold);background:var(--white);}
+    .field.invalid select{border-color:var(--error);}
+    #enfants-dates{margin-top:1.25rem;}
+    #enfants-dates .field:last-child{margin-bottom:0;}
+
+    /* Conditional block */
+    .cond-block{border:1px solid rgba(200,169,110,0.25);border-radius:2px;padding:1.5rem;background:rgba(200,169,110,0.03);margin:0.75rem 0 1.25rem;display:none;}
+    .cond-block.show{display:block;}
+
+    /* Submit */
+    .form-error{display:none;background:rgba(220,50,50,0.08);border:1px solid rgba(220,50,50,0.3);padding:1rem;border-radius:2px;font-size:0.85rem;color:var(--error);margin-top:1.5rem;}
+    .btn-next{width:100%;margin-top:2rem;background:var(--gold);color:var(--navy);border:none;padding:0.95rem 2rem;border-radius:2px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:background var(--transition),transform var(--transition);}
+    .btn-next:hover{background:var(--gold-light);transform:translateY(-1px);}
+    .btn-next:disabled{opacity:0.6;cursor:wait;transform:none;}
+    .form-legal{font-size:0.7rem;color:var(--muted);line-height:1.6;margin-top:1rem;}
+    .form-legal a{text-decoration:underline;}
+    .form-note{font-size:0.82rem;color:var(--navy-mid);margin-top:2rem;padding:0.9rem 1rem;background:var(--cream);border-radius:2px;}
+    .form-note a{color:var(--gold);font-weight:500;text-decoration:underline;}
+    .form-note + .btn-next{margin-top:1rem;}
+
+    /* Success */
+    .success-page{text-align:center;padding:2rem 0;}
+    .success-icon{width:64px;height:64px;border-radius:50%;background:rgba(200,169,110,0.12);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;}
+    .success-icon svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:2;}
+    .success-page h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;margin-bottom:0.75rem;}
+    .success-page p{font-size:0.9rem;color:var(--muted);line-height:1.8;}
+
+    /* Minimal legal strip (no logo, no menu) */
+    .legal-foot{padding:0 0 3rem;text-align:center;}
+    .legal-foot p{font-size:0.7rem;line-height:1.7;color:var(--muted);margin-bottom:0.4rem;}
+    .legal-foot a{text-decoration:underline;}
+
+    /* Mobile */
+    @media(max-width:768px){
+      .field-row,.field-row.cp{grid-template-columns:1fr;gap:0;}
+      .form-card{padding:1.5rem;}
+      .radio-btn{min-width:130px;padding:0.65rem 0.5rem;}
+    }
+    @media(max-width:480px){
+      .container{padding:0 1.25rem;}
+      .page-header{padding:2.25rem 0 3rem;}
+      .form-section{padding:3rem 0 5rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-inner">
+        <p class="page-header-label">Mutuelle</p>
+        <h1>Un accompagnement d&eacute;di&eacute;<br /><em>Pour un contrat TNS optimis&eacute;</em></h1>
+        <p>Remplissez le formulaire ci-dessous pour permettre la tarification aupr&egrave;s de plusieurs partenaires. Un conseiller vous transmettra une restitution claire.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="form-section">
+    <div class="container">
+      <div class="form-layout">
+        <div class="form-card">
+
+          <!-- === FORM === -->
+          <div class="step-page active" id="step-form">
+
+            <p class="form-section-label first">Votre contrat</p>
+
+            <div class="field">
+              <label for="date_mise_en_place">Date de mise en place du contrat<span class="req">*</span></label>
+              <input type="date" id="date_mise_en_place" name="date_mise_en_place" required />
+            </div>
+
+            <div class="field" data-radio="statut">
+              <label>Votre statut<span class="req">*</span></label>
+              <div class="radio-group stack">
+                <div class="radio-btn" onclick="selectRadio(this)">Artisan ou commer&ccedil;ant soumis &agrave; l&apos;imp&ocirc;t sur les b&eacute;n&eacute;fices industriels et commerciaux (BIC)</div>
+                <div class="radio-btn" onclick="selectRadio(this)">Professionnel lib&eacute;ral soumis &agrave; l&apos;imp&ocirc;t sur les b&eacute;n&eacute;fices non commerciaux (BNC)</div>
+                <div class="radio-btn" onclick="selectRadio(this)">G&eacute;rant non salari&eacute; d&apos;une EURL, SARL ou SELARL relevant de l&apos;article 62 du CGI</div>
+                <div class="radio-btn" onclick="selectRadio(this)">Associ&eacute; d&apos;une soci&eacute;t&eacute; de personnes (SNC, soci&eacute;t&eacute; civile, etc.)</div>
+                <div class="radio-btn" onclick="selectRadio(this)">Associ&eacute; unique d&apos;une EURL</div>
+                <div class="radio-btn" onclick="selectRadio(this)">Conjoint collaborateur</div>
+                <div class="radio-btn" onclick="selectRadio(this)">Auto-entrepreneur relevant des r&eacute;gimes micro-BNC ou micro-BIC</div>
+                <div class="radio-btn" onclick="selectRadio(this)">Mandataire social assimil&eacute; &agrave; un salari&eacute;</div>
+                <div class="radio-btn" onclick="selectRadio(this)">Exploitant agricole</div>
+              </div>
+            </div>
+
+            <p class="form-section-label">Vos informations</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="nom">Nom<span class="req">*</span></label>
+                <input type="text" id="nom" name="nom" placeholder="Dupont" autocomplete="family-name" required />
+              </div>
+              <div class="field">
+                <label for="prenom">Pr&eacute;nom<span class="req">*</span></label>
+                <input type="text" id="prenom" name="prenom" placeholder="Jean" autocomplete="given-name" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="entreprise">Nom de l&apos;entreprise</label>
+              <input type="text" id="entreprise" name="entreprise" placeholder="Ex : Soci&eacute;t&eacute; Dupont" autocomplete="organization" />
+            </div>
+
+            <div class="field">
+              <label for="date_naissance">Date de naissance<span class="req">*</span></label>
+              <input type="date" id="date_naissance" name="date_naissance" autocomplete="bday" required />
+            </div>
+
+            <div class="field" data-radio="conjoint">
+              <label>Un conjoint est-il &agrave; couvrir ?<span class="req">*</span></label>
+              <div class="radio-group">
+                <div class="radio-btn selected" onclick="selectRadio(this); toggleConjoint(false)">Non</div>
+                <div class="radio-btn" onclick="selectRadio(this); toggleConjoint(true)">Oui</div>
+              </div>
+            </div>
+            <div class="cond-block" id="conjoint-block">
+              <div class="field" style="margin-bottom:0;">
+                <label for="date_naissance_conjoint">Date de naissance du conjoint<span class="req">*</span></label>
+                <input type="date" id="date_naissance_conjoint" name="date_naissance_conjoint" />
+              </div>
+            </div>
+
+            <div class="field" data-radio="enfants">
+              <label>Des enfants sont-ils &agrave; couvrir ?<span class="req">*</span></label>
+              <div class="radio-group">
+                <div class="radio-btn selected" onclick="selectRadio(this); toggleEnfants(false)">Non</div>
+                <div class="radio-btn" onclick="selectRadio(this); toggleEnfants(true)">Oui</div>
+              </div>
+            </div>
+            <div class="cond-block" id="enfants-block">
+              <div class="field" style="margin-bottom:0;">
+                <label for="nb_enfants">Nombre d&apos;enfants &agrave; couvrir<span class="req">*</span></label>
+                <select id="nb_enfants" name="nb_enfants" onchange="renderEnfants()">
+                  <option value="">Choisir...</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                </select>
+              </div>
+              <div id="enfants-dates"></div>
+            </div>
+
+            <p class="form-section-label">Vos coordonn&eacute;es</p>
+
+            <div class="field">
+              <label for="adresse">Adresse postale<span class="req">*</span></label>
+              <input type="text" id="adresse" name="adresse" placeholder="12 rue de la Paix" autocomplete="street-address" required />
+            </div>
+
+            <div class="field-row cp">
+              <div class="field">
+                <label for="code_postal">Code postal<span class="req">*</span></label>
+                <input type="text" id="code_postal" name="code_postal" placeholder="75001" inputmode="numeric" maxlength="5" autocomplete="postal-code" required />
+              </div>
+              <div class="field">
+                <label for="ville">Ville<span class="req">*</span></label>
+                <input type="text" id="ville" name="ville" placeholder="Paris" autocomplete="address-level2" required />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="email">Email<span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="jean@exemple.fr" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="telephone">T&eacute;l&eacute;phone <span class="opt">(optionnel)</span></label>
+                <input type="tel" id="telephone" name="telephone" placeholder="06 12 34 56 78" autocomplete="tel" />
+              </div>
+            </div>
+
+            <p class="form-section-label">Vos besoins</p>
+
+            <div class="field">
+              <label for="besoins">Avez-vous des besoins sp&eacute;cifiques en termes de couverture frais de sant&eacute; ? <span class="opt">(optionnel)</span></label>
+              <textarea id="besoins" name="besoins" placeholder="Ex : optique, dentaire, hospitalisation, m&eacute;decines douces, appareillage auditif..."></textarea>
+            </div>
+
+            <div class="form-error" id="form-error-msg"></div>
+
+            <p class="form-note">En cas de probl&egrave;me, vous pouvez &eacute;galement nous &eacute;crire par mail : <a href="mailto:info@bazant.fr">info@bazant.fr</a></p>
+
+            <button class="btn-next" id="submit-btn" onclick="submitForm()">Envoyer ma demande &rarr;</button>
+            <p class="form-legal">Les informations recueillies sont destin&eacute;es exclusivement au traitement de votre demande, ne sont ni vendues ni transmises &agrave; des tiers. En soumettant ce formulaire, vous acceptez d&apos;&ecirc;tre recontact&eacute;(e) &agrave; cette fin. Voir la <a href="../politique-confidentialite.html">politique de confidentialit&eacute;</a>.</p>
+          </div>
+
+          <!-- === SUCCESS === -->
+          <div class="step-page" id="step-success">
+            <div class="success-page">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <h2>Demande envoy&eacute;e !</h2>
+              <p>Merci pour votre confiance.<br />Un conseiller vous transmettra une restitution claire<br />des solutions &eacute;tudi&eacute;es aupr&egrave;s de nos partenaires.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="legal-foot">
+    <div class="container">
+      <p>BAZANT CONSEIL &ndash; ORIAS n&deg; 26006422 &ndash; Sous le contr&ocirc;le de l&apos;ACPR 4 place de Budapest - CS 92459 - 75436 Paris Cedex 9 &ndash; SIREN 103 544 185 &ndash; RCS &Eacute;vry</p>
+      <p><a href="../mentions-legales.html">Mentions l&eacute;gales</a> &middot; <a href="../politique-confidentialite.html">Politique de confidentialit&eacute;</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // >>> Collez ici votre vrai ID Formspree (le meme que dans index.html) <<<
+    const FORMSPREE_URL = 'https://formspree.io/f/VOTRE_ID_ICI';
+
+
+    // Radio (single select)
+    function selectRadio(el) {
+      el.closest('.radio-group').querySelectorAll('.radio-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      el.closest('.field').classList.remove('invalid');
+    }
+
+    // Spouse block
+    let hasConjoint = false;
+    function toggleConjoint(on) {
+      hasConjoint = on;
+      document.getElementById('conjoint-block').classList.toggle('show', on);
+      document.getElementById('date_naissance_conjoint').required = on;
+    }
+
+    // Children block
+    let hasEnfants = false;
+    function toggleEnfants(on) {
+      hasEnfants = on;
+      document.getElementById('enfants-block').classList.toggle('show', on);
+      document.getElementById('nb_enfants').required = on;
+      renderEnfants();
+    }
+    function renderEnfants() {
+      const box = document.getElementById('enfants-dates');
+      const n = hasEnfants ? parseInt(document.getElementById('nb_enfants').value || '0', 10) : 0;
+      const old = {};
+      box.querySelectorAll('input').forEach(i => { old[i.id] = i.value; });
+      box.innerHTML = '';
+      for (let i = 1; i <= n; i++) {
+        const id = 'date_naissance_enfant_' + i;
+        const f = document.createElement('div');
+        f.className = 'field';
+        const l = document.createElement('label');
+        l.htmlFor = id;
+        l.textContent = 'Date de naissance de l\u2019enfant ' + i;
+        const star = document.createElement('span');
+        star.className = 'req';
+        star.textContent = '*';
+        l.appendChild(star);
+        const inp = document.createElement('input');
+        inp.type = 'date'; inp.id = id; inp.name = id; inp.required = true;
+        inp.value = old[id] || '';
+        inp.addEventListener('input', () => f.classList.remove('invalid'));
+        f.appendChild(l); f.appendChild(inp);
+        box.appendChild(f);
+      }
+      document.getElementById('nb_enfants').closest('.field').classList.remove('invalid');
+    }
+
+    // Clear error style when the user corrects a field
+    document.querySelectorAll('#step-form input').forEach(el => {
+      el.addEventListener('input', () => el.closest('.field').classList.remove('invalid'));
+    });
+
+    function radioValue(name) {
+      const sel = document.querySelector('[data-radio="' + name + '"] .radio-btn.selected');
+      return sel ? sel.textContent.trim() : '';
+    }
+
+    // Validation: required inputs + statut
+    function validate() {
+      let firstBad = null;
+      document.querySelectorAll('#step-form .field').forEach(f => f.classList.remove('invalid'));
+      document.querySelectorAll('#step-form input[required], #step-form select[required]').forEach(el => {
+        if (!el.value.trim() || !el.checkValidity()) {
+          el.closest('.field').classList.add('invalid');
+          firstBad = firstBad || el.closest('.field');
+        }
+      });
+      if (!radioValue('statut')) {
+        const f = document.querySelector('[data-radio="statut"]');
+        f.classList.add('invalid');
+        firstBad = firstBad || f;
+      }
+      return firstBad;
+    }
+
+    // Submit
+    async function submitForm() {
+      const btn = document.getElementById('submit-btn');
+      const errMsg = document.getElementById('form-error-msg');
+      errMsg.style.display = 'none';
+
+      const bad = validate();
+      if (bad) {
+        errMsg.textContent = 'Merci de compl\u00e9ter les champs indiqu\u00e9s en rouge.';
+        errMsg.style.display = 'block';
+        bad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      btn.textContent = 'Envoi en cours...';
+      btn.disabled = true;
+
+      const data = new FormData();
+      const entreprise = document.getElementById('entreprise').value.trim();
+      data.append('_subject', 'Mutuelle TNS' + (entreprise ? ' - ' + entreprise : ''));
+      data.append('_replyto', document.getElementById('email').value);
+      data.append('date_mise_en_place', document.getElementById('date_mise_en_place').value);
+      data.append('statut', radioValue('statut'));
+      ['nom', 'prenom', 'entreprise', 'date_naissance'].forEach(id => data.append(id, document.getElementById(id).value.trim()));
+      data.append('conjoint_a_couvrir', radioValue('conjoint'));
+      if (hasConjoint) data.append('date_naissance_conjoint', document.getElementById('date_naissance_conjoint').value);
+      data.append('enfants_a_couvrir', radioValue('enfants'));
+      if (hasEnfants) {
+        data.append('nb_enfants', document.getElementById('nb_enfants').value);
+        document.querySelectorAll('#enfants-dates input').forEach(i => data.append(i.name, i.value));
+      }
+      ['adresse', 'code_postal', 'ville', 'email', 'telephone', 'besoins'].forEach(id => data.append(id, document.getElementById(id).value.trim()));
+
+      const fail = () => {
+        errMsg.textContent = 'Une erreur est survenue. Merci de r\u00e9essayer dans quelques instants.';
+        errMsg.style.display = 'block';
+        btn.textContent = 'Envoyer ma demande \u2192';
+        btn.disabled = false;
+      };
+      try {
+        const res = await fetch(FORMSPREE_URL, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (res.ok) {
+          document.getElementById('step-form').classList.remove('active');
+          document.getElementById('step-success').classList.add('active');
+          document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        } else { fail(); }
+      } catch (e) { fail(); }
+    }
+  </script>
+</body>
+</html>
